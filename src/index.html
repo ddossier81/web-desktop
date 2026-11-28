@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A spy-themed desktop in the browser with draggable windows, a memory game, live chat and a cipher tool." />
+    <title>Agent Desktop</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/chat.css" />
+    <link rel="stylesheet" href="css/weather.css" />
+    <link rel="stylesheet" href="css/game.css" />
+    <link rel="stylesheet" href="css/cipher.css" />
+  </head>
+  <body>
+    <main class="desktop">
+      <div class="desktop-spy-mark" aria-hidden="true">🕵️</div>
+      <section class="desktop-briefing">
+        <p class="desktop-briefing-label">Mission Control</p>
+        <h1>Agent Desktop</h1>
+        <p>Encrypt secrets 🔐, brief your agents 💬, and train your memory 🃏 before the next operation.</p>
+      </section>
+      <div class="desktop-clock-div">
+        <p class="desktop-clock-text">00:00</p>
+      </div>
+      <nav class="application-bar" aria-label="Applications">
+        <button type="button" class="application-launcher application-icon-game" aria-label="Open Memory Vault" title="Memory Vault"></button>
+        <button type="button" class="application-launcher application-icon-chat" aria-label="Open Agent Channel" title="Agent Channel"></button>
+        <button type="button" class="application-launcher application-icon-cipher" aria-label="Open Cipher Desk" title="Cipher Desk"></button>
+      </nav>
+    </main>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>

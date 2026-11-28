@@ -1,0 +1,87 @@
+.application-icon-cipher::before {
+  content: "🔐";
+}
+
+.application-content-cipher {
+  width: 460px;
+}
+
+.application-cipher-title {
+  color: #f3e9eb;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.application-cipher-info {
+  max-width: 420px;
+  color: #b7989d;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.application-cipher-label {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #f3e9eb;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.application-cipher-textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid rgb(155 28 43 / 45%);
+  border-radius: 14px;
+  color: #f3e9eb;
+  font-size: 16px;
+  line-height: 1.4;
+  background-color: rgb(8 5 7 / 45%);
+  box-shadow: inset 0 0 22px rgb(0 0 0 / 35%);
+}
+
+.application-cipher-options {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.application-cipher-select,
+.application-cipher-key {
+  width: 100%;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid rgb(155 28 43 / 45%);
+  border-radius: 10px;
+  color: #f3e9eb;
+  font-size: 16px;
+  background-color: rgb(23 16 20 / 95%);
+}
+
+.application-cipher-select {
+  outline: none;
+}
+
+.application-cipher-key:disabled {
+  color: #80666b;
+  cursor: not-allowed;
+}
+
+.application-cipher-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.application-cipher-actions button,
+.application-content-cipher > button {
+  padding: 8px 18px;
+  font-size: 16px;
+}

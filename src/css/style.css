@@ -1,0 +1,338 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+:root {
+  --color-bg: #070507;
+  --color-surface: #171014;
+  --color-surface-light: #24151c;
+  --color-maroon: #6e0f1a;
+  --color-maroon-light: #9b1c2b;
+  --color-border: rgb(155 28 43 / 65%);
+  --color-text: #f3e9eb;
+  --color-muted: #b7989d;
+  --color-shadow: rgb(0 0 0 / 65%);
+}
+
+body {
+  overflow: hidden;
+  min-height: 100vh;
+  color: var(--color-text);
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgb(155 28 43 / 55%), transparent 80%),
+    radial-gradient(circle at bottom right, rgb(155 28 43 / 55%), transparent 80%),
+    linear-gradient(135deg, #160a0f 0%, #2a1018 45%, #10080b 100%);
+  background-size: cover;
+  background-position: center center;
+}
+
+button {
+  width: fit-content;
+  height: fit-content;
+  padding: 8px 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 18px;
+  background: linear-gradient(135deg, var(--color-maroon), #a79396);
+  box-shadow: 0 8px 18px var(--color-shadow);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+button:hover {
+  border-color: var(--color-maroon-light);
+  background: linear-gradient(135deg, var(--color-maroon-light), var(--color-maroon));
+  box-shadow: 0 10px 24px rgb(155 28 43 / 35%);
+  transform: translateY(-1px);
+}
+
+
+input,
+textarea {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text);
+  background-color: rgb(23 16 20 / 95%);
+  outline: none;
+}
+
+input {
+  height: 36px;
+  font-size: 20px;
+  text-align: center;
+}
+
+input:hover,
+textarea:hover {
+  border-color: var(--color-maroon-light);
+}
+
+.desktop {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.desktop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 2.5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 2.5%) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, black, transparent 75%);
+}
+
+.application-bar {
+  position: absolute;
+  z-index: 3;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: fit-content;
+  min-height: 104px;
+  padding: 16px 42px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  border: 1px solid rgb(155 28 43 / 45%);
+  border-radius: 28px;
+  background: rgb(12 8 10 / 72%);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 18px 45px rgb(0 0 0 / 55%),
+    inset 0 1px 0 rgb(255 255 255 / 7%);
+}
+
+.application-launcher {
+  position: relative;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgb(155 28 43 / 32%);
+  border-radius: 22px;
+  background-color: rgb(204 131 131 / 78%);
+  background-image: none;
+  background-size: 62%;
+  background-repeat: no-repeat;
+  background-position: center center;
+  box-shadow:
+    0 12px 24px rgb(0 0 0 / 35%),
+    inset 0 1px 0 rgb(255 255 255 / 8%);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.application-launcher:hover {
+  border-color: var(--color-maroon-light);
+  background-color: rgb(110 15 26 / 82%);
+  box-shadow:
+    0 16px 30px rgb(0 0 0 / 45%),
+    0 0 28px rgb(155 28 43 / 35%);
+  transform: translateY(-8px) scale(1.08);
+}
+
+.desktop-clock-div {
+  position: absolute;
+  z-index: 0;
+  top: 18%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 46px;
+  border: 1px solid rgb(73 34 34 / 78%);
+  border-radius: 999px;
+  background: rgb(48 31 39 / 35%);
+  backdrop-filter: blur(6px);
+}
+
+.desktop-clock-text {
+  color: rgb(184 180 181 / 73.3%);
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(96px, 17vw, 240px);
+  letter-spacing: 6px;
+  user-select: none;
+}
+
+.application-launcher::before {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+}
+
+.application-icon-game::before {
+  content: "🃏";
+}
+
+.application-icon-chat::before {
+  content: "💬";
+}
+
+.application-icon-cipher::before {
+  content: "🔐";
+}
+
+.desktop-spy-mark {
+  position: absolute;
+  z-index: 0;
+  right: 44%;
+  bottom: 34%;
+  font-size: 300px;
+  opacity: 0.12;
+  filter: grayscale(1);
+  user-select: none;
+  pointer-events: none;
+}
+
+.application-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: fit-content;
+  height: fit-content;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  color: var(--color-text);
+  background:
+    linear-gradient(180deg, rgb(36 21 28 / 98%), rgb(15 10 13 / 98%));
+  box-shadow:
+    0 24px 60px rgb(0 0 0 / 60%),
+    0 0 0 1px rgb(255 255 255 / 4%);
+}
+
+.application-window-header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 12px 0 18px;
+  background:
+    linear-gradient(135deg, rgb(110 15 26 / 98%), rgb(28 12 17 / 98%));
+  border-bottom: 1px solid rgb(155 28 43 / 50%);
+  cursor: grab;
+}
+
+.application-window-header:active {
+  cursor: grabbing;
+}
+
+.application-window-header-close {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 210 215 / 28%);
+  border-radius: 8px;
+  color: #f3e9eb;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  background:
+    linear-gradient(135deg, rgb(155 28 43 / 95%), rgb(75 7 16 / 95%));
+  box-shadow: none;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.application-window-header-close:hover {
+  border-color: rgb(255 210 215 / 55%);
+  background:
+    linear-gradient(135deg, rgb(199 53 70 / 98%), rgb(110 15 26 / 98%));
+  box-shadow: 0 0 18px rgb(255 90 105 / 45%);
+  transform: scale(1.06);
+}
+
+.application-window-header-title {
+  flex: 1;
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  user-select: none;
+}
+
+.application-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  margin: 20px;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.application-launcher:focus-visible,
+.application-game-card:focus-visible {
+  outline: 3px solid var(--color-maroon-light);
+  outline-offset: 3px;
+}
+
+.error-message {
+  color: #ff9ba5;
+  font-size: large;
+  font-weight: bold;
+}
+
+.desktop-briefing {
+  position: absolute;
+  z-index: 1;
+  top: 120px;
+  left: 24px;
+  max-width: 390px;
+  padding: 18px 22px;
+  border: 1px solid rgb(155 28 43 / 40%);
+  border-radius: 18px;
+  color: #f3e9eb;
+  background: rgb(12 8 10 / 58%);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 18px 45px rgb(0 0 0 / 45%),
+    inset 0 1px 0 rgb(255 255 255 / 6%);
+}
+
+.desktop-briefing-label {
+  margin-bottom: 6px;
+  color: #ff9ba5;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.desktop-briefing h1 {
+  margin-bottom: 6px;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.desktop-briefing p {
+  color: #d8bdc1;
+  font-size: 15px;
+  line-height: 1.45;
+}
